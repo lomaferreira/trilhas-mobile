@@ -10,11 +10,12 @@ void main(List<String> arguments) {
   );
   print('#--------------------------------------# \n');
 
+//obtém nome do usuário
   print('Qual é o seu nome?');
   final String nome = stdin.readLineSync() ?? '';
   print('Olá, $nome!');
 
-  int cont = 0;
+  int cont = 0; //contador para calcular as respostas corretas
   int qtPerguntas = quiz.qtPerguntas();
 
   for (var i = 0; i <= qtPerguntas - 1; i++) {
@@ -22,17 +23,21 @@ void main(List<String> arguments) {
     List<String> alternativas = quiz.mostrarAlternativas(i);
     List<String> opcao = ['A', 'B', 'C', 'D'];
 
+//passa pela lista de alternativas e imprime cada uma na leta com as letras
     for (var j = 0; j <= alternativas.length - 1; j++) {
       print('${opcao[j]} : ${alternativas[j]}');
     }
     String resp = stdin.readLineSync() ?? '';
 
+//verifica se a resposta é vazia ou se não pertence a lista de opcao
+//caso seja, volta para a pergunta decrementando a variavel do loop
     if (resp.isEmpty || !opcao.contains(resp.toUpperCase())) {
       print('Alternativa inválida!\n');
       i--;
       continue;
     }
 
+//busca a resposta pelo indice para manter o padrão na comparação com a lista original
     int indice = opcao.indexOf(resp.toUpperCase());
     String respostaUsuario = alternativas[indice];
 

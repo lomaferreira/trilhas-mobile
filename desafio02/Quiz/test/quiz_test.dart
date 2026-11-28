@@ -2,7 +2,7 @@ import 'package:quiz/quiz.dart';
 import 'package:test/test.dart';
 
 void main() {
-  // test('calculate', () {
-  //   expect(calculate(), 42);
-  // });
+  test('verifica resposta correta', () {
+    expect(verificarRespostas('Katniss Everdeen', 0), true);
+  });
 }
