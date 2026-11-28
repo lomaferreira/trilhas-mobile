@@ -9,4 +9,12 @@ void main() {
   test('deconta o gasto do saldo', () {
     expect(registrarGasto(1500, 100), 1400);
   });
+
+  test('calcula o saldo da conta', () {
+    final conta = Conta('Ana');
+    conta.adicionar(Transacao.receita('Salário', 1000));
+    conta.adicionar(Transacao.despesa('Uber', 30, Categoria.lazer));
+
+    expect(conta.saldo, 970);
+  });
 }
