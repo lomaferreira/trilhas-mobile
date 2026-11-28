@@ -1,7 +1,7 @@
 # Hunger Games Quiz
 
-**Integrantes:** Paloma Ferreira 
-**Trilha:** Mobile
+**Integrantes:** Paloma Ferreira    
+**Trilha:** Mobile      
 **Projeto:** Hunger Games Quiz
 
 ## Sobre o projeto
