@@ -1,6 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:meu_app_financas/meu_app_financas.dart';
-
-
+import 'package:meu_app_financas/src/banco_simulado.dart';
 
 /*
 ========== GLOSSÁRIO DART ==========
@@ -41,7 +43,6 @@ enum        -> Conjunto de opções predefinidas.
 ====================================
 */
 
-
 // class Transacao {
 //   final String descricao;
 //   final double valor; // _valor é privado, só pode ser acessado dentro da classe
@@ -62,7 +63,7 @@ enum        -> Conjunto de opções predefinidas.
 //   String toString() => '$descricao ($categoria): $valor';
 // }
 
-void main(List<String> arguments) {
+void main(List<String> arguments) async {
   //---PRIMEIRA PARTE DO CÓDIGO---//////
 
   // const nomeUsuario = 'Ana';
@@ -168,20 +169,70 @@ void main(List<String> arguments) {
   // print(salario.ehDespesa());
   // print(salario);
 
-  final conta = Conta('Ana');
-  conta.adicionar(Transacao.receita('Salário', 4000));
+  //-------QUARTA PARTE DO CÓDIGO---//////
+  // final conta = Conta('Ana');
+  // conta.adicionar(Transacao.receita('Salário', 4000));
 
-  conta.adicionar(
-    Transacao.despesa('Supermercado', 420.50, Categoria.mercado),
-  );
-  conta.adicionar(Transacao.despesa('Cinema', 60.00, Categoria.lazer));
-  conta.adicionar(
-    Transacao.despesa('Uber', 32.90, Categoria.transporte),
-  );
-  conta.adicionar(
-    Transacao.despesa('Feira', 85.00, Categoria.mercado),
-  );
+  // conta.adicionar(
+  //   Transacao.despesa('Supermercado', 420.50, Categoria.mercado),
+  // );
+  // conta.adicionar(Transacao.despesa('Cinema', 60.00, Categoria.lazer));
+  // conta.adicionar(
+  //   Transacao.despesa('Uber', 32.90, Categoria.transporte),
+  // );
+  // conta.adicionar(
+  //   Transacao.despesa('Feira', 85.00, Categoria.mercado),
+  // );
 
+  // print('Olá, ${conta.titular}');
+  // print('Saldo atual: ${formatarReal(conta.saldo)}');
+  // print('Total de despesas: ${formatarReal(conta.totalDespesas)}');
+  // print('Gastos por categoria:');
+  // conta.gastosPorCategoria.forEach((categoria, valor) {
+  //   print(' ${categoria.rotulo}: ${formatarReal(valor)}');
+  // });
+  // final maior =conta.maiorGasto;
+  // print(
+  //   'Maior gasto: ${maior.descricao} ${formatarReal(maior.valor)}',
+  // );
+
+  //-------QUINTA PARTE DO CÓDIGO---//////
+
+  final banco = BancoSimulado();
+  final relogio = Stopwatch();
+  final conta =Conta('Ana');
+  relogio.start();
+
+  stdout.write('Buscando transações...');
+
+  final pontos = Timer.periodic(
+    const Duration(milliseconds: 300),
+    (_) => stdout.write('.'),
+  );
+  try {
+    //faz elas esperarem ao mesmo tempo, e não somar os tempo de espera uma da outra
+    final listas = await Future.wait([
+      banco.buscarConta(),
+      banco.buscarCartao(),
+    ]).timeout(const Duration(seconds: 5));
+
+    pontos.cancel(); //cancela a criação dos pontos
+
+    print('\n${listas[0].length + listas[1].length} transações ');
+    print('Tempo ${relogio.elapsed.inSeconds} s');
+
+    for (final t in [...listas[0], ...listas[1]]) {
+      conta.adicionar(t);
+    }
+
+    imprimirExtrato(conta);
+  } catch (e) {
+    pontos.cancel();
+    print('\nErro ao buscar transações: $e');
+  }
+}
+
+void imprimirExtrato(Conta conta) {
   print('Olá, ${conta.titular}');
   print('Saldo atual: ${formatarReal(conta.saldo)}');
   print('Total de despesas: ${formatarReal(conta.totalDespesas)}');
@@ -189,8 +240,8 @@ void main(List<String> arguments) {
   conta.gastosPorCategoria.forEach((categoria, valor) {
     print(' ${categoria.rotulo}: ${formatarReal(valor)}');
   });
-  final maior =conta.maiorGasto;
+  final maior = conta.maiorGasto;
   print(
     'Maior gasto: ${maior.descricao} ${formatarReal(maior.valor)}',
-  );  
+  );
 }

@@ -1,4 +1,5 @@
 import 'package:meu_app_financas/meu_app_financas.dart';
+import 'package:meu_app_financas/src/banco_simulado.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -16,5 +17,11 @@ void main() {
     conta.adicionar(Transacao.despesa('Uber', 30, Categoria.lazer));
 
     expect(conta.saldo, 970);
+  });
+
+  test('busca as transações do cartão', () async {
+    final banco = BancoSimulado(atrasoCartao: Duration.zero);
+    final cartao = await banco.buscarCartao();
+    expect(cartao.length, 2);
   });
 }
