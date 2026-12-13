@@ -2,7 +2,7 @@
 
 **Integrantes:** Paloma Ferreira    
 **Trilha:** Mobile      
-**Projeto:** Meu Bolso em Dia – Gerenciador Financeiro
+**Projeto:** Gerenciador Financeiro
 
 ## Sobre o projeto
 
